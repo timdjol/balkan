@@ -1,0 +1,377 @@
+@import "fonts"
+@import "libs"
+
+:root
+  color-scheme: dark
+  --ink: #0c0c0c
+  --panel: #141311
+  --gold: #e7bf68
+  --paper: #f8f3e7
+  --muted: #bcb5a8
+  --line: #3d3425
+
+body
+  background: var(--ink)
+  color: var(--paper)
+  font: 16px/1.55 gilroy-regular, sans-serif
+  min-height: 100vh
+  display: flex
+  flex-direction: column
+
+main
+  flex: 1 0 auto
+  min-width: 0
+
+a
+  color: inherit
+  text-decoration: none
+
+a:hover
+  color: var(--gold)
+
+:focus-visible
+  outline: 2px solid var(--gold)
+  outline-offset: 4px
+
+h1, h2, .brand, .action
+  font-family: gilroy-bold, sans-serif
+
+.gold
+  color: var(--gold)
+
+.site-header, .site-footer
+  flex: 0 0 auto
+  background: #0d0d0d
+
+.site-header
+  position: relative
+  z-index: 2
+  overflow: visible
+  border-bottom: 1px solid var(--line)
+
+.site-nav, .brand, .site-menu
+  display: flex
+  align-items: center
+
+.site-nav
+  justify-content: space-between
+  min-height: 86px
+  gap: 24px
+
+.brand
+  gap: 12px
+  white-space: nowrap
+  font-size: 1.25rem
+  letter-spacing: .13em
+
+.brand-wordmark
+  display: inline-block
+  transform: scaleX(.85)
+  transform-origin: left center
+
+.brand img, .emblem-frame img
+  border-radius: 50%
+
+.site-menu
+  gap: clamp(18px, 2.4vw, 36px)
+  font-family: gilroy-semibold, sans-serif
+
+.site-menu > a
+  position: relative
+  padding-block: 8px
+  white-space: nowrap
+
+.site-menu > a::after
+  content: ""
+  position: absolute
+  inset: auto 0 3px
+  height: 1px
+  background: currentColor
+  transform: scaleX(0)
+  transform-origin: left
+
+.site-menu > a:is(:hover, :focus-visible, .nav-current)::after
+  transform: scaleX(1)
+
+.nav-current
+  color: var(--gold)
+
+.action, .menu-toggle
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 20px
+  min-height: 50px
+  padding: 10px 20px
+  border: 1px solid #8e703b
+  border-radius: 6px
+  background: transparent
+  color: var(--paper)
+  text-align: center
+
+.action-outline:is(:hover, :focus-visible), .menu-toggle:is(:hover, :focus-visible)
+  background: #241e12
+  color: var(--gold)
+  border-color: var(--gold)
+
+.action-gold
+  background: linear-gradient(110deg, #f5d992, #dcb05b)
+  color: #1c1408
+  border-color: #edc875
+
+.action-gold:is(:hover, :focus-visible)
+  box-shadow: 0 0 24px #edc87540
+  color: #1c1408
+
+.hero
+  isolation: isolate
+  background: radial-gradient(ellipse at 78% 48%, #2b2111 0%, #14120d 30%, var(--ink) 65%)
+  border-bottom: 1px solid var(--line)
+
+.hero-row
+  padding-block: clamp(52px, 8vw, 115px)
+
+.eyebrow
+  display: flex
+  align-items: center
+  gap: 12px
+  color: var(--gold)
+  font-family: gilroy-semibold, sans-serif
+  letter-spacing: .13em
+  text-transform: uppercase
+  font-size: .78rem
+
+.eyebrow::before
+  content: ""
+  width: 28px
+  height: 1px
+  background: currentColor
+
+.display-title
+  font-size: clamp(3.4rem, 9.5vw, 8.5rem)
+  line-height: .95
+  letter-spacing: .035em
+  transform: scaleX(.76)
+  transform-origin: left center
+  text-transform: uppercase
+  margin: 24px 0
+
+.display-title span
+  color: var(--gold)
+  background: linear-gradient(110deg, #f9e0a4, #d6a34d)
+  background-clip: text
+  -webkit-text-fill-color: transparent
+
+.hero-description
+  max-width: 35ch
+  margin-bottom: 28px
+  color: var(--muted)
+  font-size: clamp(1.05rem, 2vw, 1.25rem)
+
+.emblem-frame
+  width: min(100%, 450px)
+  margin-inline: auto
+  padding: 17px
+  border: 1px solid #735729
+  border-radius: 50%
+  box-shadow: 0 0 64px #c18d2826
+
+.emblem-frame img
+  display: block
+  width: 100%
+  height: auto
+
+.overview, .contacts
+  padding-block: clamp(36px, 6vw, 72px)
+
+.overview
+  padding-bottom: 0
+
+.info-card
+  height: 100%
+  padding: clamp(24px, 4vw, 42px)
+  background: var(--panel)
+  border: 1px solid var(--line)
+  border-radius: 10px
+
+.advantage-icon
+  display: block
+  margin-bottom: 16px
+  color: var(--gold)
+
+.info-card p, .contacts p, .callback p
+  color: var(--muted)
+
+.info-card a
+  color: var(--gold)
+  font-family: gilroy-semibold, sans-serif
+
+.close-dialog
+  padding: 0
+  color: var(--gold)
+  background: transparent
+  border: 0
+
+.info-card a:hover
+  text-decoration: underline
+
+.contacts address span
+  display: block
+  color: var(--muted)
+  font-size: .875rem
+
+.contacts a
+  overflow-wrap: anywhere
+
+.section-page
+  display: grid
+  align-items: center
+  padding-block: clamp(62px, 12vw, 155px)
+  background: radial-gradient(ellipse at 25% 45%, #211a0e, var(--ink) 70%)
+
+.section-page .display-title
+  color: var(--gold)
+  font-size: clamp(3rem, 9vw, 7rem)
+  margin-top: 0
+
+.section-page p
+  color: var(--muted)
+  font-size: 1.2rem
+  margin-bottom: 28px
+
+.contact-page
+  align-items: start
+  padding-block: clamp(36px, 7vw, 90px)
+
+.contact-page .info-card p
+  margin-bottom: 20px
+  font-size: 1.05rem
+
+.contact-details dt
+  color: var(--muted)
+  font-size: .875rem
+  font-weight: normal
+
+.contact-details dd
+  margin-bottom: 14px
+  overflow-wrap: anywhere
+
+.contact-details dd:last-child
+  margin-bottom: 0
+
+.contact-actions .action-gold
+  color: #1c1408
+
+.site-footer
+  padding-block: 22px
+  border-top: 1px solid var(--line)
+  color: var(--muted)
+  font-size: .875rem
+
+.callback
+  width: min(calc(100% - 28px), 460px)
+  max-height: calc(100% - 28px)
+  padding: clamp(20px, 5vw, 34px)
+  border: 1px solid #8e703b
+  border-radius: 12px
+  background: var(--panel)
+  color: var(--paper)
+
+.callback::backdrop
+  background: #000b
+
+.callback .form-control
+  background: var(--ink)
+  border-color: #817358
+  color: var(--paper)
+
+.callback .form-control.is-invalid
+  border-color: #f19a95
+
+.callback .invalid-feedback
+  color: #f19a95
+
+.callback .form-control::placeholder
+  color: var(--muted)
+
+.close-dialog
+  font-size: 1.75rem
+  line-height: 1
+  width: 32px
+  min-height: 32px
+
+@media (max-width: 991.98px)
+  .site-nav
+    flex-wrap: wrap
+    gap: 0
+    padding-block: 14px
+    min-height: 0
+
+  .site-menu
+    display: none
+    flex-basis: 100%
+    align-items: flex-start
+    padding-block: 18px 4px
+
+  .site-menu.is-open
+    display: flex
+    flex-direction: column
+
+  .emblem-frame
+    width: min(72vw, 360px)
+
+@media (prefers-reduced-motion: no-preference)
+  a, .action, .menu-toggle
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease
+
+  .site-menu > a::after
+    transition: transform .25s ease
+
+  .hero-copy > *, .emblem-frame, .section-page .container
+    animation: content-enter .65s cubic-bezier(.2,.75,.25,1) backwards
+
+  .hero-copy > :nth-child(2)
+    animation-delay: 70ms
+
+  .hero-copy > :nth-child(3)
+    animation-delay: 140ms
+
+  .hero-copy > :nth-child(4), .emblem-frame
+    animation-delay: 210ms
+
+  .hero-copy > .display-title
+    --enter-scale-x: .76
+
+  .emblem-frame
+    animation: content-enter .65s .15s cubic-bezier(.2,.75,.25,1) backwards, emblem-glow 2.2s .8s ease-in-out 2 alternate
+
+  .callback[open]
+    animation: content-enter .24s ease-out backwards
+
+  .info-card
+    transition: border-color .25s ease, background-color .25s ease, transform .25s ease
+
+  .info-card:is(:hover, :focus-within)
+    transform: translateY(-3px)
+
+  @media (max-width: 991.98px)
+    .site-menu.is-open
+      animation: content-enter .24s ease-out backwards
+
+.info-card:is(:hover, :focus-within)
+  border-color: #8e703b
+  background: #1b1710
+
+@keyframes content-enter
+  from
+    opacity: .55
+    transform: translateY(12px) scaleX(var(--enter-scale-x, 1))
+  to
+    opacity: 1
+    transform: translateY(0) scaleX(var(--enter-scale-x, 1))
+
+@keyframes emblem-glow
+  from
+    box-shadow: 0 0 64px #c18d2826
+  to
+    box-shadow: 0 0 84px #e0aa3f49, 0 0 23px #e0aa3f30

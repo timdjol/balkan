@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0c">
+  <meta name="description" content="ОсОО «Балкан Кей Джи», Бишкек. Раздел «Услуги» скоро будет доступен.">
+  <title>Услуги — Балкан Кей Джи</title>
+  <link rel="icon" href="img/balkan-emblem.webp" type="image/webp">
+  <link rel="stylesheet" href="css/main.min.css?v=5">
+  <script src="js/home.js?v=6" defer></script>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="brand" href="index.html">
+        <img src="img/balkan-emblem.webp" width="48" height="48" alt="">
+        <span class="brand-wordmark">BALKAN <span class="gold">KG</span></span>
+      </a>
+      <button class="menu-toggle d-lg-none" type="button" aria-expanded="false" aria-controls="site-menu">Меню</button>
+      <div class="site-menu" id="site-menu">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О компании</a>
+        <a class="nav-current" href="services.html" aria-current="page">Услуги</a>
+        <a href="prices.html">Цены</a>
+        <a href="contacts.html">Контакты</a>
+        <button class="action action-outline" type="button" data-callback>Заказать звонок</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section-page">
+    <div class="container">
+      <h1 class="display-title">Услуги</h1>
+      <p>Содержимое сайта обновляется и скоро будет доступно.</p>
+      <a class="action action-outline" href="index.html"><span aria-hidden="true">←</span> На главную</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>ОсОО «Балкан Кей Джи»</span>
+      <span>ИНН 01407202210151</span>
+    </div>
+  </footer>
+
+  <dialog class="callback" id="callback" aria-labelledby="callback-title">
+    <form id="callback-form" novalidate>
+      <div class="d-flex align-items-start justify-content-between gap-3">
+        <h2 id="callback-title">Обратный звонок</h2>
+        <button class="close-dialog" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <p>Заполните данные и отправьте письмо из своего почтового приложения.</p>
+      <label class="form-label" for="callback-name">Ваше имя</label>
+      <div class="mb-3">
+        <input class="form-control" id="callback-name" name="name" autocomplete="name" maxlength="100" aria-describedby="callback-name-error" required>
+        <div class="invalid-feedback" id="callback-name-error" aria-live="polite"></div>
+      </div>
+      <label class="form-label" for="callback-phone">Номер телефона</label>
+      <div class="mb-4">
+        <input class="form-control" id="callback-phone" name="phone" type="tel" autocomplete="tel" placeholder="+996 555 123 456" maxlength="32" aria-describedby="callback-phone-error" required>
+        <div class="invalid-feedback" id="callback-phone-error" aria-live="polite"></div>
+      </div>
+      <button class="action action-gold w-100" type="submit">Отправить</button>
+    </form>
+  </dialog>
+</body>
+</html>
